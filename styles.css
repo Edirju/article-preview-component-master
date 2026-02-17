@@ -1,0 +1,331 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
+
+:root {
+  --Very-Dark-Grayish-Blue: hsl(217, 19%, 35%);
+  --Desaturated-Dark-Blue: hsl(214, 17%, 51%);
+  --Grayish-Blue: hsl(212, 23%, 69%);
+  --Light-Grayish-Blue: hsl(210, 46%, 95%);
+  --White: hsl(0, 0%, 100%);
+  --Dark: hsl(210, 19%, 15%);
+  --font-manrope: 'Manrope', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-manrope);
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background-color: var(--Light-Grayish-Blue);
+}
+
+main {
+  display: grid;
+  grid-template: auto / auto;  
+  justify-content: center;
+  align-items: center;  
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  max-width: 330px;  
+  margin: 1.5rem;
+  border-radius: 10px;
+  background-color: var(--White);
+  box-shadow: 0px 10px 30px rgb(0 0 0 / 10%);
+}
+
+.card__img-container {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 10px 10px 0 0;   
+}
+
+.card__img-picture {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;  
+  object-position: top center;  
+}
+
+.card__content-header {
+  padding: min(9vw, 2rem) min(9vw, 2rem) 0 min(9vw, 2rem);
+  .card__title {
+    font-size: clamp(.8rem, 5vw, 1rem);
+    font-weight: 700;
+    color: var(--Very-Dark-Grayish-Blue);
+    line-height: calc(clamp(.8rem, 5vw, 1rem) * 1.5);
+  }
+  .card__parraph {
+    font-size: clamp(.6rem, 4vw, 0.85rem);
+    font-weight: 500;
+    color: var(--Desaturated-Dark-Blue);
+    line-height: calc(clamp(.6rem, 4vw, .85rem) * 1.6);
+    padding: min(5vw, 1rem) 0 min(7vw, 1.6rem) 0;
+  }
+}
+
+.card__content-footer{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem 1.5rem;
+  position: relative;
+  transition: all .3s ease;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;  
+}
+
+.card__content-footer--active {
+  background-color: var(--Very-Dark-Grayish-Blue); 
+}
+
+.card__content-footer--active .card__profile {
+  opacity: 0;
+  visibility: hidden;
+  position: absolute;
+}
+
+.card__profile {
+  display: flex;
+  align-items: center;
+  transition: opacity .3s ease, visibility .3s;
+}
+
+.card__profile-avatar {
+  width: 40px;
+  border-radius: 25px;
+  margin-right: 0.8rem;
+}
+
+.card__profile--changeview {
+  display: none;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.card__span {
+  display: block;
+  font-size: clamp(.4rem, 4vw, .8rem);
+}
+
+.card-span-name {
+  color: var(--Very-Dark-Grayish-Blue);
+  font-weight: 700;
+}
+.card-span-date {
+  color: var(--Grayish-Blue);
+  margin-top: .2rem;
+}
+
+/* TOOLTIP (SOCIAL MEDIA) */
+
+.card__social-media {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--Very-Dark-Grayish-Blue);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  padding: 0 6rem 0 2rem;
+  border-radius: 0 0 10px 10px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all .3s ease;
+  box-sizing: border-box;
+  gap: 1.25rem;
+}
+
+.card__social-media--show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.card__span-share {
+  font-size: .8rem;
+  margin-bottom: 0;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--Grayish-Blue);
+}
+
+.card__social-icons {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.card__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--White);
+}
+
+/* SHARE BUTTON */
+
+.card__btn {
+  position: relative;
+  z-index: 10;
+  border: none;
+  background-color: var(--Light-Grayish-Blue);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;  
+  transition: all .3s ease;
+}
+
+.card__btn--active {
+  background-color: var(--Desaturated-Dark-Blue);
+}
+
+.card__btn--active .card__svg-arrow{
+  color: var(--White);
+}
+
+.card__svg-arrow {
+  color: var(--Desaturated-Dark-Blue);
+}
+
+.card__svg-arrow--white {
+  color: var(--White);
+}
+
+.card__share:hover .card__btn {
+  background-color: var(--Desaturated-Dark-Blue);
+}
+
+.card__share:hover .card__svg-arrow {
+  color: var(--White);
+}
+
+.card__share {
+  position: static;
+  display: flex;
+  align-items: center;
+}
+
+@media (width < 768px) {
+  .card__content-footer--active {
+    justify-content: flex-end;
+  }
+
+  .card__social-media {
+    padding-left: 2rem;
+    padding-right: 5rem;
+    gap: 1.2rem;
+    justify-content: flex-start;
+  }
+
+  .card__span-share {
+    margin-bottom: 0;
+    line-height: 1;
+    font-size: 12.8px;
+  }
+
+}
+
+@media (width >= 768px) {
+  .card {    
+    flex-direction: row;
+    max-width: 730px;
+    overflow: visible;
+  }
+
+  .card__img-container {
+    max-width: 285px;
+    aspect-ratio: auto;
+    border-radius: 10px 0 0 10px;    
+  }
+
+  .card__content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .card__content-header {
+    padding: 2rem 2.5rem 0 2.5rem;
+    .card__title {
+      margin: min(2vw, 0.6rem) 0;
+    }
+    .card__parraph {
+      padding: 0;
+    }
+  }
+
+  .card__content-footer--active {    
+    background-color: transparent;
+  }
+
+  .card__content-footer--active .card__profile {
+    opacity: 1;
+    visibility: visible;
+    position: relative;
+  }
+
+  .card__span-share {
+    font-size: clamp(.4rem, 4vw, 0.8rem);
+  }
+
+  .card__content-footer--changecolor {
+    background-color: var(--White);
+  }
+  
+  .card__profile--changeview{
+    display: flex !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  /* Tooltip Flotante */
+  .card__social-media {
+    position: absolute;
+    width: max-content;
+    height: auto;
+    top: auto;
+    bottom: 85px;
+    left: 50%;    
+    transform: translate(-50%, 15px);
+    background-color: var(--Very-Dark-Grayish-Blue);
+    padding: 1rem 2rem;
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgb(0 0 0 / 20%);    
+    
+  }
+
+  .card__social-media--show {    
+    transform: translate(-50%, 0);
+  }
+  /* Flecha del globito */
+  .card__social-media::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 12px solid transparent;    
+    border-top-color: var(--Very-Dark-Grayish-Blue);
+  }
+  .card__share {
+    position: relative;
+  }
+}
+
+
+
